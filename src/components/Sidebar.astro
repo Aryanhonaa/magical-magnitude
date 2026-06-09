@@ -1,18 +1,6 @@
 ---
 
 
-const res = await fetch(
-  "https://api.github.com/search/repositories?q=language:python",
-  {
-    headers: {
-      Authorization: `Bearer REMOVED`
-    }
-  }
-);
-
-const data = await res.json();
-console.log("DAA",data);
-
 
 const endpoints = [
     {
