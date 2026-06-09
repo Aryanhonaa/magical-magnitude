@@ -41,7 +41,7 @@ const useRepoStore = create<RepoState>((set,get) => ({
 
                 },
                 headers: {
-                 Authorization: `Bearer REMOVED`
+                 Authorization: `Bearer ${process.env.GITHUB_TOKEN}`
                 }
               })
               const repos = response.data.items;
