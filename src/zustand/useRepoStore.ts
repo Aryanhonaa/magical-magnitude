@@ -2,10 +2,6 @@ import { create } from 'zustand';
 import axios from 'axios';
 
 
-
-
-
-
 interface RepoState {
     language: string;
     repoData: any;
@@ -16,6 +12,7 @@ interface RepoState {
     setLoading: (loading: boolean) => void;
     setError: (error: string | null) => void;
     fetchRandomRepo: () => Promise<void>;
+    lang:string | null;
 }
 
 const useRepoStore = create<RepoState>((set,get) => ({
@@ -23,6 +20,8 @@ const useRepoStore = create<RepoState>((set,get) => ({
     repoData: null,
     loading: false,
     error: null,
+    lang:null,
+    setLang:(langs:string)=>set({lang:langs}),
     setLanguage: (lang: string) => set({ language: lang }),
     setRepoData: (data: any) => set({ repoData: data }),
     setLoading: (loading: boolean) => set({ loading }),
@@ -41,7 +40,7 @@ const useRepoStore = create<RepoState>((set,get) => ({
 
                 },
                 headers: {
-                 Authorization: `Bearer ${process.env.GITHUB_TOKEN}`
+                 Authorization: `Bearer ${import.meta.env.PUBLIC_GITHUB_TOKEN}`
                 }
               })
               const repos = response.data.items;
